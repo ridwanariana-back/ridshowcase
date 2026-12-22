@@ -7,6 +7,7 @@ import { projects } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { put, del } from '@vercel/blob';
+import { isCategory, DEFAULT_CATEGORY } from '@/lib/categories';
 
 // --- AUTH ---
 export async function loginAdmin(formData: FormData): Promise<void> {
@@ -47,6 +48,8 @@ export async function addProject(formData: FormData): Promise<void> {
   const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const techStackRaw = formData.get('techStack') as string;
   const imageFile = formData.get('imageFile') as File;
+  const categoryRaw = formData.get('category') as string;
+  const category = isCategory(categoryRaw) ? categoryRaw : DEFAULT_CATEGORY;
 
   let imageUrl = '/projects/default.jpg';
 
@@ -60,6 +63,7 @@ export async function addProject(formData: FormData): Promise<void> {
   await db.insert(projects).values({
     slug,
     title,
+    category,
     shortDescEn: formData.get('shortDescEn') as string,
     shortDescId: formData.get('shortDescId') as string,
     longDescEn: formData.get('longDescEn') as string,
@@ -80,6 +84,8 @@ export async function updateProject(id: number, oldImageUrl: string, formData: F
   const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const techStackRaw = formData.get('techStack') as string;
   const imageFile = formData.get('imageFile') as File;
+  const categoryRaw = formData.get('category') as string;
+  const category = isCategory(categoryRaw) ? categoryRaw : DEFAULT_CATEGORY;
 
   let imageUrl = oldImageUrl;
 
@@ -95,6 +101,7 @@ export async function updateProject(id: number, oldImageUrl: string, formData: F
   await db.update(projects).set({
     slug,
     title,
+    category,
     shortDescEn: formData.get('shortDescEn') as string,
     shortDescId: formData.get('shortDescId') as string,
     longDescEn: formData.get('longDescEn') as string,

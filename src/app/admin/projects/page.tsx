@@ -4,6 +4,7 @@ import { ilike, or, sql } from 'drizzle-orm';
 import Link from 'next/link';
 import { Plus, Edit3, Search } from 'lucide-react';
 import DeleteProjectButton from '@/components/DeleteProjectButton';
+import { CATEGORY_LABELS_ID, isCategory } from '@/lib/categories';
 
 export default async function AdminProjectsListPage({
   searchParams,
@@ -73,6 +74,7 @@ export default async function AdminProjectsListPage({
             <tr>
               <th className="p-4">Gambar</th>
               <th className="p-4">Judul</th>
+              <th className="p-4">Kategori</th>
               <th className="p-4">Tech Stack</th>
               <th className="p-4">Database</th>
               <th className="p-4 text-center">Aksi</th>
@@ -85,6 +87,11 @@ export default async function AdminProjectsListPage({
                   <img src={p.imageUrl} alt={p.title} className="w-12 h-10 object-cover rounded-lg border border-slate-800" />
                 </td>
                 <td className="p-4 font-bold text-white">{p.title}</td>
+                <td className="p-4">
+                  <span className="inline-block rounded-full bg-blue-500/10 border border-blue-500/20 px-2.5 py-1 text-[11px] font-semibold text-blue-400 whitespace-nowrap">
+                    {isCategory(p.category) ? CATEGORY_LABELS_ID[p.category] : p.category}
+                  </span>
+                </td>
                 <td className="p-4">{p.techStack.join(', ')}</td>
                 <td className="p-4">{p.databaseUsed}</td>
                 <td className="p-4">
@@ -104,7 +111,7 @@ export default async function AdminProjectsListPage({
             ))}
             {dataList.length === 0 && (
               <tr>
-                <td colSpan={5} className="text-center p-8 text-slate-500">
+                <td colSpan={6} className="text-center p-8 text-slate-500">
                   Tidak ada proyek ditemukan.
                 </td>
               </tr>

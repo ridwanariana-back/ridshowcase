@@ -1,5 +1,6 @@
 import { addProject } from '@/app/actions/admin';
 import SubmitButton from '@/components/SubmitButton';
+import CategorySelect from '@/components/CategorySelect';
 import Link from 'next/link';
 
 export default function CreateProjectPage() {
@@ -33,6 +34,8 @@ export default function CreateProjectPage() {
             className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-blue-500 transition"
           />
         </div>
+
+        <CategorySelect />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div>

@@ -3,6 +3,7 @@ import { projects } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { updateProject } from '@/app/actions/admin';
 import SubmitButton from '@/components/SubmitButton';
+import CategorySelect from '@/components/CategorySelect';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
@@ -37,6 +38,8 @@ export default async function EditProjectPage({
           <label className="block text-xs font-semibold text-slate-400 uppercase mb-2">Judul Proyek</label>
           <input name="title" defaultValue={project.title} required className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-blue-500" />
         </div>
+
+        <CategorySelect defaultValue={project.category} />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div>

@@ -1,13 +1,13 @@
 import { db } from '@/db';
 import { projects } from '@/db/schema';
-import { eq } from 'drizzle-orm';
+import { eq, ne, and, desc } from 'drizzle-orm';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import ThemeToggle from '@/components/ThemeToggle';
 import { Link } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Code2, Database } from 'lucide-react';
 
 export default async function ProjectDetailPage({
   params
@@ -21,14 +21,21 @@ export default async function ProjectDetailPage({
 
   if (!project) notFound();
 
-  // Masukkan nomor WA kamu di sini (format tanpa '+' atau '0')
-  const MY_PHONE_NUMBER = '628123456789'; 
+  // Nomor WhatsApp pemilik (format internasional tanpa '+')
+  const MY_PHONE_NUMBER = '6289524940517';
   const currentAppUrl = `https://ridshowcase.vercel.app/${locale}/project/${project.slug}`;
+
+  const relatedProjects = await db
+    .select()
+    .from(projects)
+    .where(and(eq(projects.category, project.category), ne(projects.id, project.id)))
+    .orderBy(desc(projects.createdAt))
+    .limit(3);
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 py-10 px-4 transition-colors duration-300">
-      <div className="space-y-8 max-w-4xl mx-auto pb-24">
-        
+      <div className="space-y-10 max-w-4xl mx-auto pb-24">
+
         {/* Header Navigation, Theme Toggle, & Language Switcher */}
         <div className="flex justify-between items-center pb-4 border-b border-slate-200 dark:border-slate-800">
           <Link
@@ -57,7 +64,10 @@ export default async function ProjectDetailPage({
 
         {/* Title & Long Description */}
         <div className="space-y-4">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <span className="inline-flex items-center rounded-full bg-blue-600/10 border border-blue-500/20 px-3 py-1 text-[11px] font-semibold text-blue-600 dark:text-blue-400">
+            {t(`Categories.${project.category}`)}
+          </span>
+          <h1 className="text-3xl sm:text-4xl md:text-[2.75rem] font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
             {project.title}
           </h1>
           <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed whitespace-pre-line">
@@ -93,7 +103,7 @@ export default async function ProjectDetailPage({
         </div>
 
         {/* CTA Buttons (Live Demo & Contact Me) */}
-        <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+        <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-slate-200 dark:border-slate-800">
           <a
             href={project.demoUrl}
             target="_blank"
@@ -110,6 +120,57 @@ export default async function ProjectDetailPage({
             label={t('Detail.contactMe')}
           />
         </div>
+
+        {/* Template Terkait */}
+        {relatedProjects.length > 0 && (
+          <section className="space-y-5 pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div>
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
+                {t('Detail.related')}
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                {t('Detail.relatedSubtitle')}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {relatedProjects.map((item) => (
+                <Link
+                  key={item.id}
+                  href={`/project/${item.slug}`}
+                  className="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 dark:hover:border-blue-500/50 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/10 dark:hover:shadow-blue-500/5"
+                >
+                  <div className="relative h-36 w-full overflow-hidden bg-slate-100 dark:bg-slate-950">
+                    <img
+                      src={item.imageUrl}
+                      alt={item.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-4 space-y-2">
+                    <h3 className="text-sm font-bold leading-snug text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                      {locale === 'en' ? item.shortDescEn : item.shortDescId}
+                    </p>
+                    <div className="flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-500 pt-2 border-t border-slate-100 dark:border-slate-800/60">
+                      <span className="flex items-center gap-1">
+                        <Code2 className="w-3.5 h-3.5 text-blue-500 dark:text-blue-400" />
+                        <span className="truncate max-w-[140px]">{item.techStack.join(', ')}</span>
+                      </span>
+                      <span className="flex items-center gap-1 shrink-0">
+                        <Database className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
+                        <span>{item.databaseUsed}</span>
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );

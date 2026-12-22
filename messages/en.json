@@ -1,52 +1,76 @@
 {
-  "Header": { "title": "ridshowcase","mainPortfolio": "Main Portfolio",  "subtitle": "Discover my web applications & projects" },
-  "Search": { "placeholder": "Search projects or tech stacks..." },
-  "Card": { "viewDetails": "View Details" },
-  "Detail": { "back": "Back to Projects", "techStack": "Tech Stack", "database": "Database", "liveDemo": "Live Demo", "contactMe": "Contact Me" },
-  "Pagination": { "previous": "Previous", "next": "Next", "page": "Page" }
-  ,
-  "Hero": {
-    "badge": "Portfolio & Showcase",
-    "title": "Crafting Web Experiences",
-    "subtitle": "Explore my collection of full-stack projects, interactive web apps, and digital creations.",
-    "scrollDown": "Scroll down to explore"
-  },
-  "Catalog": {
-    "title": "Projects Showcase",
-    "subAll": "Showing all projects created by me",
-    "subSearch": "Search results for \"{query}\"",
-    "count": "{count} Projects Found",
-    "empty": "No projects found matching your search."
-  },
-  "Search": {
-    "placeholder": "Search projects, tech stack (Next.js, Tailwind)..."
+  "Banner": {
+    "button": "Visit Main Portfolio",
+    "subtitle": "Visit my main portfolio to see my full profile, resume, skills, and personal journey.",
+    "title": "Want to know more about me?"
   },
   "Card": {
     "viewDetails": "View Details"
   },
+  "Catalog": {
+    "count": "{count} Projects Found",
+    "empty": "No projects found matching your search.",
+    "subAll": "Showing all projects created by me",
+    "subSearch": "Search results for \"{query}\"",
+    "title": "Projects Showcase"
+  },
+  "Categories": {
+    "all": "All",
+    "automotive": "Automotive",
+    "beauty": "Beauty & Spa",
+    "company-profile": "Company Profile",
+    "dashboard": "Dashboard & Admin",
+    "ecommerce": "E-commerce",
+    "education": "Education",
+    "event": "Events & Invitations",
+    "fitness": "Fitness & Gym",
+    "food": "Food & Beverage",
+    "health": "Health",
+    "label": "Categories",
+    "marketplace": "Marketplace",
+    "pet": "Pets",
+    "portfolio": "Portfolio",
+    "property": "Property",
+    "rental": "Rental",
+    "services": "Services",
+    "travel": "Travel & Tourism"
+  },
   "Detail": {
     "back": "Back to Projects",
-    "techStack": "Tech Stack",
+    "contactMe": "Contact Me",
     "database": "Database",
     "liveDemo": "Live Demo",
-    "contactMe": "Contact Me"
-  },
-  "WhatsApp": {
-    "message": "Hello, is the web application \"{title}\" ({url}) available for review or inquiry?"
-  },
-  "Pagination": {
-    "previous": "Previous",
-    "next": "Next",
-    "page": "Page"
-  },
-  "Banner": {
-    "title": "Want to know more about me?",
-    "subtitle": "Visit my main portfolio to see my full profile, resume, skills, and personal journey.",
-    "button": "Visit Main Portfolio"
+    "related": "Related Templates",
+    "relatedSubtitle": "More templates in the same category",
+    "techStack": "Tech Stack"
   },
   "Footer": {
     "copyright": "Built with Next.js, Tailwind CSS, & Neon PostgreSQL.",
     "portfolioLink": "Main Portfolio Website"
+  },
+  "Header": {
+    "mainPortfolio": "Main Portfolio",
+    "subtitle": "Discover my web applications & projects",
+    "title": "ridshowcase"
+  },
+  "Hero": {
+    "badge": "Portfolio & Showcase",
+    "scrollDown": "Scroll down to explore",
+    "statCategories": "Categories",
+    "statStack": "Main Technology",
+    "statTemplates": "Ready Templates",
+    "subtitle": "Explore my collection of full-stack projects, interactive web apps, and digital creations.",
+    "title": "Crafting Web Experiences"
+  },
+  "Pagination": {
+    "next": "Next",
+    "page": "Page",
+    "previous": "Previous"
+  },
+  "Search": {
+    "placeholder": "Search projects, tech stack (Next.js, Tailwind)..."
+  },
+  "WhatsApp": {
+    "message": "Hello, is the web application \"{title}\" ({url}) available for review or inquiry?"
   }
-
 }

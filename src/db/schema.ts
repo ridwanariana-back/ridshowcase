@@ -4,6 +4,7 @@ export const projects = pgTable('projects', {
   id: serial('id').primaryKey(),
   slug: varchar('slug', { length: 255 }).notNull().unique(),
   title: varchar('title', { length: 255 }).notNull(),
+  category: varchar('category', { length: 50 }).notNull().default('company-profile'),
   shortDescEn: text('short_desc_en').notNull(),
   shortDescId: text('short_desc_id').notNull(),
   longDescEn: text('long_desc_en').notNull(),

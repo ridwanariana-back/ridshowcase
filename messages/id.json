@@ -1,51 +1,76 @@
 {
-  "Header": { "title": "ridshowcase","mainPortfolio": "Portofolio Utama", "subtitle": "Jelajahi aplikasi web & proyek buatan saya" },
-  "Search": { "placeholder": "Cari proyek atau tech stack..." },
-  "Card": { "viewDetails": "Lihat Selengkapnya" },
-  "Detail": { "back": "Kembali ke Proyek", "techStack": "Tech Stack", "database": "Database", "liveDemo": "Live Demo", "contactMe": "Hubungi Saya" },
-  "Pagination": { "previous": "Sebelumnya", "next": "Selanjutnya", "page": "Halaman" }
-,
-  "Hero": {
-    "badge": "Portofolio & Showcase",
-    "title": "Membangun Pengalaman Web Modern",
-    "subtitle": "Jelajahi koleksi proyek full-stack, aplikasi web interaktif, dan karya digital buatan saya.",
-    "scrollDown": "Scroll ke bawah untuk melihat"
-  },
-  "Catalog": {
-    "title": "Showcase Proyek",
-    "subAll": "Menampilkan semua proyek buatan saya",
-    "subSearch": "Hasil pencarian untuk \"{query}\"",
-    "count": "{count} Proyek Ditemukan",
-    "empty": "Tidak ada proyek yang sesuai dengan pencarian."
-  },
-  "Search": {
-    "placeholder": "Cari proyek, tech stack (Next.js, Tailwind)..."
+  "Banner": {
+    "button": "Kunjungi Portofolio Utama",
+    "subtitle": "Kunjungi portofolio utama saya untuk melihat profil lengkap, resume, keahlian, dan perjalanan karier.",
+    "title": "Ingin tahu lebih banyak tentang saya?"
   },
   "Card": {
     "viewDetails": "Lihat Selengkapnya"
   },
+  "Catalog": {
+    "count": "{count} Proyek Ditemukan",
+    "empty": "Tidak ada proyek yang sesuai dengan pencarian.",
+    "subAll": "Menampilkan semua proyek buatan saya",
+    "subSearch": "Hasil pencarian untuk \"{query}\"",
+    "title": "Showcase Proyek"
+  },
+  "Categories": {
+    "all": "Semua",
+    "automotive": "Otomotif",
+    "beauty": "Kecantikan & Spa",
+    "company-profile": "Profil Perusahaan",
+    "dashboard": "Dashboard & Admin",
+    "ecommerce": "Toko Online",
+    "education": "Pendidikan",
+    "event": "Event & Undangan",
+    "fitness": "Fitness & Gym",
+    "food": "Makanan & Minuman",
+    "health": "Kesehatan",
+    "label": "Kategori",
+    "marketplace": "Marketplace",
+    "pet": "Hewan Peliharaan",
+    "portfolio": "Portofolio",
+    "property": "Properti",
+    "rental": "Rental & Sewa",
+    "services": "Jasa & Layanan",
+    "travel": "Travel & Wisata"
+  },
   "Detail": {
     "back": "Kembali ke Proyek",
-    "techStack": "Tech Stack",
+    "contactMe": "Hubungi Saya",
     "database": "Database",
     "liveDemo": "Lihat Demo",
-    "contactMe": "Hubungi Saya"
-  },
-  "WhatsApp": {
-    "message": "Halo, apakah aplikasi web \"{title}\" ({url}) ini tersedia?"
-  },
-  "Pagination": {
-    "previous": "Sebelumnya",
-    "next": "Selanjutnya",
-    "page": "Halaman"
-  },
-  "Banner": {
-    "title": "Ingin tahu lebih banyak tentang saya?",
-    "subtitle": "Kunjungi portofolio utama saya untuk melihat profil lengkap, resume, keahlian, dan perjalanan karier.",
-    "button": "Kunjungi Portofolio Utama"
+    "related": "Template Terkait",
+    "relatedSubtitle": "Template lain dalam kategori yang sama",
+    "techStack": "Tech Stack"
   },
   "Footer": {
     "copyright": "Dibuat menggunakan Next.js, Tailwind CSS, & Neon PostgreSQL.",
     "portfolioLink": "Website Portofolio Utama"
+  },
+  "Header": {
+    "mainPortfolio": "Portofolio Utama",
+    "subtitle": "Jelajahi aplikasi web & proyek buatan saya",
+    "title": "ridshowcase"
+  },
+  "Hero": {
+    "badge": "Portofolio & Showcase",
+    "scrollDown": "Scroll ke bawah untuk melihat",
+    "statCategories": "Kategori",
+    "statStack": "Teknologi Utama",
+    "statTemplates": "Template Siap Pakai",
+    "subtitle": "Jelajahi koleksi proyek full-stack, aplikasi web interaktif, dan karya digital buatan saya.",
+    "title": "Membangun Pengalaman Web Modern"
+  },
+  "Pagination": {
+    "next": "Selanjutnya",
+    "page": "Halaman",
+    "previous": "Sebelumnya"
+  },
+  "Search": {
+    "placeholder": "Cari proyek, tech stack (Next.js, Tailwind)..."
+  },
+  "WhatsApp": {
+    "message": "Halo, apakah aplikasi web \"{title}\" ({url}) ini tersedia?"
   }
 }
