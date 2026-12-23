@@ -3,6 +3,7 @@ import { getMessages, getTranslations } from 'next-intl/server';
 import { NextIntlClientProvider } from 'next-intl';
 import { Metadata } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
+import NextTopLoader from 'nextjs-toploader';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -56,6 +57,12 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={plusJakartaSans.variable}>
       <body className="font-sans">
+        <NextTopLoader
+          color="#2563eb"
+          height={3}
+          showSpinner={false}
+          shadow="0 0 10px #2563eb, 0 0 5px #2563eb"
+        />
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>
